@@ -103,10 +103,9 @@ a{color:#0969da;text-decoration:none}
 .tl-day tr:last-child td{border-bottom:none}
 .tl-day th:first-child,.tl-day td:first-child{white-space:nowrap;color:#57606a;width:122px}
 .tl-day .d-full{font-size:11.5px;letter-spacing:-.2px}
-.tl-day th:nth-child(3),.tl-day th:nth-child(4),.tl-day th:nth-child(5),.tl-day th:nth-child(7){white-space:nowrap;text-align:right}
+.tl-day th:nth-child(3),.tl-day th:nth-child(4),.tl-day th:nth-child(5),.tl-day th:nth-child(6){white-space:nowrap;text-align:right}
 .tl-day td:nth-child(3),.tl-day td:nth-child(4),.tl-day td:nth-child(5){white-space:nowrap;text-align:right}
 .tl-day td.tl-total{white-space:nowrap;text-align:right;font-weight:700;color:#1a7f37;font-variant-numeric:tabular-nums}
-.tl-day th:nth-child(6),.tl-day td:nth-child(6){white-space:nowrap}
 .tl-day b{color:#1f6feb;font-weight:600}
 /* 斑马纹不与完成/过去态叠加，避免颜色打架 */
 .tl-day tr:nth-child(even):not(.done):not(.past):not(.today) td{background:#fafbfc}
@@ -160,7 +159,7 @@ a{color:#0969da;text-decoration:none}
 .tl-day tr.tl-task.past td:first-child::before{color:#c6cbd1}
 .tl-day tr.tl-task.past.done td{background:#f1f4f6}
 .tl-day tr.tl-task.past.done td:first-child,.tl-day tr.tl-task.past.done .tl-total{color:#6a737d}
-@media(max-width:640px){.tl-day{font-size:10px;table-layout:fixed;width:100%}.tl-day th,.tl-day td{padding:3px 2px;overflow-wrap:anywhere}.tl-day th:nth-child(1){width:14%}.tl-day th:nth-child(2){width:28%}.tl-day th:nth-child(3),.tl-day th:nth-child(4),.tl-day th:nth-child(5){width:10%}.tl-day th:nth-child(6){width:16%;white-space:normal;line-height:1.35}.tl-day th:nth-child(7){width:13%}.tl-day td.tl-total{white-space:nowrap;overflow-wrap:normal;font-size:9.5px;letter-spacing:-.4px}.tl-day b{font-weight:600}.tl-day tr.tl-task td:first-child::before{display:none}.tl-day .d-short{display:inline}.tl-day .d-full{display:none}.tl-chip{font-size:12px;padding:6px 9px;min-height:30px}}
+@media(max-width:640px){.tl-day{font-size:10px;table-layout:fixed;width:100%}.tl-day th,.tl-day td{padding:3px 2px;overflow-wrap:anywhere}.tl-day th:nth-child(1){width:14%}.tl-day th:nth-child(2){width:28%}.tl-day th:nth-child(3),.tl-day th:nth-child(4),.tl-day th:nth-child(5){width:10%}.tl-day th:nth-child(6){width:13%}.tl-day td.tl-total{white-space:nowrap;overflow-wrap:normal;font-size:9.5px;letter-spacing:-.4px}.tl-day b{font-weight:600}.tl-day tr.tl-task td:first-child::before{display:none}.tl-day .d-short{display:inline}.tl-day .d-full{display:none}.tl-chip{font-size:12px;padding:6px 9px;min-height:30px}}
 .tl-tutor{font-size:12.5px;line-height:1.75;background:#fff8e1;border:1px solid #f0d98c;border-left:3px solid #d4a72c;border-radius:8px;padding:9px 12px;margin:0 0 12px;color:#7a5200}
 .tl-tutor b{color:#8a5a00}
 .tl{position:relative;margin:16px 0 2px;padding-left:24px}
@@ -379,8 +378,8 @@ table.bgt-tab{width:100%;border-collapse:collapse;font-size:13px}
 <div class="card" id="timeline">
 <h2>📅 每天做什么<span class="tl-now" id="tlNow"></span><button class="rp-trigger" id="rpBehind" type="button" title="把没学完的课摊到后面几天">↘️ 没学完？摊到后面</button><button class="rp-trigger" id="rpAhead" type="button" title="把后面的课搬到今天，收尾提前">↗️ 提前学完？搬任务</button><button class="rp-trigger" id="rpUndo" type="button" style="display:none" title="回到上一次重排之前">↩️ 撤销重排</button><button class="rp-trigger" id="rpReset" type="button" title="清掉本机缓存的排期，恢复成网页默认的时间表">🔄 恢复默认排期</button><button class="tl-today-btn" id="tlToday" type="button" onclick="goToday()">🎯 回到今天</button><button class="tl-toggle" id="tlToggle" type="button" onclick="toggleTlFocus()">全部展开 ▾</button></h2>
 <div class="tl-keys">
-<span>⏱ <b>实际</b>=视频÷1.5 · <b>练习</b>：模电 40%、其余 1∶1 · <b>全天</b>=实际+练习+复习</span>
-<span>☝️ <b>点日期</b>展开打卡 · 周末家教已减量 · 默认只展开当前阶段</span>
+<span>⏱ <b>2 倍速</b>：实际=视频÷2 · <b>练习</b>：模电 40%、速成 75%、其余 1∶1 · <b>全天</b>=实际+练习（无复习）</span>
+<span>☝️ <b>点日期</b>展开打卡 · 2 倍速赶进度 · 默认只展开当前阶段</span>
 </div>
 <div class="tl">
 
@@ -395,11 +394,11 @@ table.bgt-tab{width:100%;border-collapse:collapse;font-size:13px}
 
 <div class="tl-item" data-from="2026-11-21" data-to="2026-12-13">
 <div class="tl-dot"></div>
-<div class="tl-date">11/21 – 12/13 · <b style="color:#b42318">过去收尾 + 光学本周收官</b></div>
+<div class="tl-date">11/21 – 12/13 · <b style="color:#b42318">过去收尾 + 光学收官</b></div>
 <div class="tl-body">
-<b>本周 12/08–12/13 清掉光学剩余 7 讲，六级轻带过</b><span class="tl-tag g">光学收官周</span>
+<b>12/08–12/09 两天 2 倍速清掉光学 7 讲，之后模电加速</b><span class="tl-tag g">光学收官周</span>
 <table class="tl-day" data-tl="s1"></table>
-<div class="tl-note">光学剩 7 讲（L4、L7–L11、X4）本周学完；L7/L8 的「暂不学」已清掉。点日期展开打卡。</div>
+<div class="tl-note">不排复习，复习时间全用来学新课；点日期展开打卡。</div>
 </div>
 </div>
 
@@ -407,17 +406,17 @@ table.bgt-tab{width:100%;border-collapse:collapse;font-size:13px}
 <div class="tl-dot"></div>
 <div class="tl-date">12/14 – 12/24 · 11 天 · <b style="color:#b42318">模电 + 理力冲刺（上）</b></div>
 <div class="tl-body">
-<b>模电 P33–166 + 理力精讲/速成三线并行</b><span class="tl-tag y">看课 ≤6:00/天</span>
+<b>模电 P33–166 + 理力精讲/速成，2 倍速推进</b><span class="tl-tag y">全天 ≈8:00 · 无复习</span>
 <table class="tl-day" data-tl="s2"></table>
-<div class="tl-note">模电从 P33 接着学，理力精讲从 P23、速成从 m1 同步推进。</div>
+<div class="tl-note">当天只安排一门课，学完自动切下一门；2 倍速下实际看课=视频÷2。</div>
 </div>
 </div>
 
 <div class="tl-item" data-from="2026-12-25" data-to="2026-12-31">
 <div class="tl-dot"></div>
-<div class="tl-date">12/25 – 12/31 · 7 天 · <b style="color:#b42318">模电 + 理力冲刺（下）</b></div>
+<div class="tl-date">12/25 – 12/31 · 7 天 · <b style="color:#b42318">收尾 + 做题巩固</b></div>
 <div class="tl-body">
-<b>继续推进模电与理力，期末前尽量收官</b><span class="tl-tag y">看课 ≤6:00/天</span>
+<b>新课后半段 + 真题巩固，不排复习</b><span class="tl-tag y">做题 · 全天 8:00</span>
 <table class="tl-day" data-tl="s3"></table>
 </div>
 </div>
@@ -667,9 +666,6 @@ function parseDayItems(cells, iso){
   /* 2) 练习列 → 习题打卡 */
   var ex=(cells[4]?cells[4].textContent:'').replace(/\s+/g,' ').trim();
   if(ex && /\d/.test(ex)) out.push({v:'task:'+iso+':ex', label:'习题 '+ex, group:'习题'});
-  /* 3) 复习列 → 复习打卡 */
-  var rv=(cells[5]?cells[5].textContent:'').replace(/\s+/g,' ').trim();
-  if(rv && /\d/.test(rv)) out.push({v:'task:'+iso+':rv', label:'复习 '+rv, group:'复习'});
   return out;
 }
 function dayStat(items){
@@ -735,10 +731,10 @@ function markGroup(tr,grp){
   recompute(); renderDays(); sv(state); dirty=true; schedulePush();
 }
 /* ===== 时间轴数据：改排期只改这里，页面自动渲染 ===== */
-var TL_DATA={"ver":20261209,"s1":[["11/21","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","—","0:00"],["11/22","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","—","0:00"],["11/23","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","—","0:00"],["11/24","<span style=\"opacity:.55\">病假 · 休息</span>","—","—","—","—","0:00"],["11/25","<span style=\"opacity:.55\">病假 · 休息</span>","—","—","—","—","0:00"],["11/26","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","—","0:00"],["11/27","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","—","0:00"],["11/28","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","—","0:00"],["11/29","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","—","0:00"],["11/30","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","—","0:00"],["12/01","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","—","0:00"],["12/02","<b>光学</b> L1 · <b>模电</b> P33–37","5:41","3:47","4:12","—","8:00"],["12/03","<b>光学</b> L2 · <b>模电</b> P38–43","6:17","4:11","4:30","—","8:42"],["12/04","<b>光学</b> X3–X4 · <b>模电</b> P44–47","3:57","2:38","3:48","—","6:27"],["12/05","<b>光学</b> L3 · <b>模电</b> P48–52","6:07","4:04","4:40","—","8:44"],["12/06","<b>光学</b> L4 · <b>模电</b> P53–55","4:55","3:17","3:03","—","6:20"],["12/07","<b>光学</b> X1 · <b>模电</b> P56–62","3:46","2:31","4:02","—","6:34"],["12/08","<b>光学</b> L4 + L7","5:50","3:53","2:00","—","5:53"],["12/09","<b>光学</b> L8 + L9","5:01","3:21","2:00","—","5:21"],["12/10","<b>光学</b> L10 + L11","4:37","3:04","2:00","—","5:04"],["12/11","<b>光学</b> X4 · 收尾做题","0:25","0:16","2:00","六级 1:00","3:16"],["12/12","<span style=\"opacity:.55\">六级考试 · 休息</span>","—","—","—","—","0:00"],["12/13","<b>模电</b> P33–37 · 预热","2:30","1:40","1:00","—","2:40"]],"s2":[["12/14","<b>模电</b> P33–42","5:57","3:58","2:05","模/理 2:00","8:03"],["12/15","<b>模电</b> P43–50","5:34","3:43","1:57","模/理 2:00","7:40"],["12/16","<b>模电</b> P51–61","5:33","3:42","1:56","模/理 2:00","7:39"],["12/17","<b>模电</b> P62–73","5:58","3:59","2:05","模/理 2:00","8:05"],["12/18","<b>模电</b> P74–82","5:34","3:43","1:57","模/理 2:00","7:40"],["12/19","<b>模电</b> P83–90","5:39","3:46","1:58","模/理 2:00","7:45"],["12/20","<b>模电</b> P91–101","5:38","3:45","1:58","模/理 2:00","7:44"],["12/21","<b>模电</b> P102–111","5:38","3:45","1:58","模/理 2:00","7:44"],["12/22","<b>模电</b> P112–123","5:53","3:56","2:03","模/理 2:00","7:59"],["12/23","<b>模电</b> P124–132","5:39","3:46","1:58","模/理 2:00","7:45"],["12/24","<b>模电</b> P133–141","5:12","3:28","1:49","模/理 2:00","7:18"]],"s3":[["12/25","<b>模电</b> P142–151","5:58","3:58","2:05","模/理 2:00","8:04"],["12/26","<b>模电</b> P152–161","5:39","3:46","1:58","模/理 2:00","7:45"],["12/27","<b>模电</b> P162–166 · <b>精讲</b> P23–37","5:46","3:50","2:01","模/理 2:00","7:52"],["12/28","<b>精讲</b> P38–63","5:52","3:54","2:03","模/理 2:00","7:58"],["12/29","<b>精讲</b> P64–91","5:50","3:53","2:02","模/理 2:00","7:56"],["12/30","<b>精讲</b> P92–101 · <b>速成</b> m1–18","5:38","3:45","1:58","模/理 2:00","7:44"],["12/31","<b>速成</b> m19–34","5:46","3:51","2:01","模/理 2:00","7:52"]]}; /* ===== 时间轴数据：改排期只改这里，页面自动渲染 ===== */
-var DEFAULT_TL={"ver":20261209,"s1":[["11/21","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","—","0:00"],["11/22","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","—","0:00"],["11/23","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","—","0:00"],["11/24","<span style=\"opacity:.55\">病假 · 休息</span>","—","—","—","—","0:00"],["11/25","<span style=\"opacity:.55\">病假 · 休息</span>","—","—","—","—","0:00"],["11/26","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","—","0:00"],["11/27","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","—","0:00"],["11/28","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","—","0:00"],["11/29","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","—","0:00"],["11/30","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","—","0:00"],["12/01","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","—","0:00"],["12/02","<b>光学</b> L1 · <b>模电</b> P33–37","5:41","3:47","4:12","—","8:00"],["12/03","<b>光学</b> L2 · <b>模电</b> P38–43","6:17","4:11","4:30","—","8:42"],["12/04","<b>光学</b> X3–X4 · <b>模电</b> P44–47","3:57","2:38","3:48","—","6:27"],["12/05","<b>光学</b> L3 · <b>模电</b> P48–52","6:07","4:04","4:40","—","8:44"],["12/06","<b>光学</b> L4 · <b>模电</b> P53–55","4:55","3:17","3:03","—","6:20"],["12/07","<b>光学</b> X1 · <b>模电</b> P56–62","3:46","2:31","4:02","—","6:34"],["12/08","<b>光学</b> L4 + L7","5:50","3:53","2:00","—","5:53"],["12/09","<b>光学</b> L8 + L9","5:01","3:21","2:00","—","5:21"],["12/10","<b>光学</b> L10 + L11","4:37","3:04","2:00","—","5:04"],["12/11","<b>光学</b> X4 · 收尾做题","0:25","0:16","2:00","六级 1:00","3:16"],["12/12","<span style=\"opacity:.55\">六级考试 · 休息</span>","—","—","—","—","0:00"],["12/13","<b>模电</b> P33–37 · 预热","2:30","1:40","1:00","—","2:40"]],"s2":[["12/14","<b>模电</b> P33–42","5:57","3:58","2:05","模/理 2:00","8:03"],["12/15","<b>模电</b> P43–50","5:34","3:43","1:57","模/理 2:00","7:40"],["12/16","<b>模电</b> P51–61","5:33","3:42","1:56","模/理 2:00","7:39"],["12/17","<b>模电</b> P62–73","5:58","3:59","2:05","模/理 2:00","8:05"],["12/18","<b>模电</b> P74–82","5:34","3:43","1:57","模/理 2:00","7:40"],["12/19","<b>模电</b> P83–90","5:39","3:46","1:58","模/理 2:00","7:45"],["12/20","<b>模电</b> P91–101","5:38","3:45","1:58","模/理 2:00","7:44"],["12/21","<b>模电</b> P102–111","5:38","3:45","1:58","模/理 2:00","7:44"],["12/22","<b>模电</b> P112–123","5:53","3:56","2:03","模/理 2:00","7:59"],["12/23","<b>模电</b> P124–132","5:39","3:46","1:58","模/理 2:00","7:45"],["12/24","<b>模电</b> P133–141","5:12","3:28","1:49","模/理 2:00","7:18"]],"s3":[["12/25","<b>模电</b> P142–151","5:58","3:58","2:05","模/理 2:00","8:04"],["12/26","<b>模电</b> P152–161","5:39","3:46","1:58","模/理 2:00","7:45"],["12/27","<b>模电</b> P162–166 · <b>精讲</b> P23–37","5:46","3:50","2:01","模/理 2:00","7:52"],["12/28","<b>精讲</b> P38–63","5:52","3:54","2:03","模/理 2:00","7:58"],["12/29","<b>精讲</b> P64–91","5:50","3:53","2:02","模/理 2:00","7:56"],["12/30","<b>精讲</b> P92–101 · <b>速成</b> m1–18","5:38","3:45","1:58","模/理 2:00","7:44"],["12/31","<b>速成</b> m19–34","5:46","3:51","2:01","模/理 2:00","7:52"]]}; /* 网页默认排期，供「恢复默认排期」使用 */
+var TL_DATA={"ver":20261210,"s1":[["11/21","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","0:00"],["11/22","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","0:00"],["11/23","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","0:00"],["11/24","<span style=\"opacity:.55\">病假 · 休息</span>","—","—","—","0:00"],["11/25","<span style=\"opacity:.55\">病假 · 休息</span>","—","—","—","0:00"],["11/26","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","0:00"],["11/27","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","0:00"],["11/28","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","0:00"],["11/29","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","0:00"],["11/30","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","0:00"],["12/01","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","0:00"],["12/02","<b>光学</b> L1 · <b>模电</b> P33–37","5:41","3:47","4:12","8:00"],["12/03","<b>光学</b> L2 · <b>模电</b> P38–43","6:17","4:11","4:30","8:42"],["12/04","<b>光学</b> X3–X4 · <b>模电</b> P44–47","3:57","2:38","3:48","6:27"],["12/05","<b>光学</b> L3 · <b>模电</b> P48–52","6:07","4:04","4:40","8:44"],["12/06","<b>光学</b> L4 · <b>模电</b> P53–55","4:55","3:17","3:03","6:20"],["12/07","<b>光学</b> X1 · <b>模电</b> P56–62","3:46","2:31","4:02","6:34"],["12/08","<b>光学</b> L4、L7–8","8:03","4:01","4:01","8:03"],["12/09","<b>光学</b> L9–11、X4","7:50","3:55","3:55","7:50"],["12/10","<b>模电</b> P33–50","11:32","5:46","2:18","8:04"],["12/11","<b>模电</b> P51–74","11:39","5:49","2:19","8:09"],["12/12","<span style=\"opacity:.55\">六级考试 · 休息</span>","—","—","—","0:00"],["12/13","<b>模电</b> P75–91","11:28","5:44","2:17","8:02"]],"s2":[["12/14","<b>模电</b> P92–112","11:27","5:43","2:17","8:01"],["12/15","<b>模电</b> P113–132","11:01","5:30","2:12","7:43"],["12/16","<b>模电</b> P133–151","11:11","5:35","2:14","7:49"],["12/17","<b>模电</b> P152–166","8:28","4:14","1:41","5:56"],["12/18","<b>精讲</b> P23–60","8:13","4:06","4:06","8:13"],["12/19","<b>精讲</b> P61–101","8:33","4:16","4:16","8:33"],["12/20","<b>速成</b> m1–34","9:17","4:38","3:29","8:08"],["12/21","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"],["12/22","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"],["12/23","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"],["12/24","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"]],"s3":[["12/25","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"],["12/26","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"],["12/27","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"],["12/28","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"],["12/29","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"],["12/30","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"],["12/31","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"]]}; /* ===== 时间轴数据：改排期只改这里，页面自动渲染 ===== */
+var DEFAULT_TL={"ver":20261210,"s1":[["11/21","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","0:00"],["11/22","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","0:00"],["11/23","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","0:00"],["11/24","<span style=\"opacity:.55\">病假 · 休息</span>","—","—","—","0:00"],["11/25","<span style=\"opacity:.55\">病假 · 休息</span>","—","—","—","0:00"],["11/26","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","0:00"],["11/27","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","0:00"],["11/28","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","0:00"],["11/29","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","0:00"],["11/30","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","0:00"],["12/01","<span style=\"opacity:.55\">未学 · 已顺延</span>","—","—","—","0:00"],["12/02","<b>光学</b> L1 · <b>模电</b> P33–37","5:41","3:47","4:12","8:00"],["12/03","<b>光学</b> L2 · <b>模电</b> P38–43","6:17","4:11","4:30","8:42"],["12/04","<b>光学</b> X3–X4 · <b>模电</b> P44–47","3:57","2:38","3:48","6:27"],["12/05","<b>光学</b> L3 · <b>模电</b> P48–52","6:07","4:04","4:40","8:44"],["12/06","<b>光学</b> L4 · <b>模电</b> P53–55","4:55","3:17","3:03","6:20"],["12/07","<b>光学</b> X1 · <b>模电</b> P56–62","3:46","2:31","4:02","6:34"],["12/08","<b>光学</b> L4、L7–8","8:03","4:01","4:01","8:03"],["12/09","<b>光学</b> L9–11、X4","7:50","3:55","3:55","7:50"],["12/10","<b>模电</b> P33–50","11:32","5:46","2:18","8:04"],["12/11","<b>模电</b> P51–74","11:39","5:49","2:19","8:09"],["12/12","<span style=\"opacity:.55\">六级考试 · 休息</span>","—","—","—","0:00"],["12/13","<b>模电</b> P75–91","11:28","5:44","2:17","8:02"]],"s2":[["12/14","<b>模电</b> P92–112","11:27","5:43","2:17","8:01"],["12/15","<b>模电</b> P113–132","11:01","5:30","2:12","7:43"],["12/16","<b>模电</b> P133–151","11:11","5:35","2:14","7:49"],["12/17","<b>模电</b> P152–166","8:28","4:14","1:41","5:56"],["12/18","<b>精讲</b> P23–60","8:13","4:06","4:06","8:13"],["12/19","<b>精讲</b> P61–101","8:33","4:16","4:16","8:33"],["12/20","<b>速成</b> m1–34","9:17","4:38","3:29","8:08"],["12/21","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"],["12/22","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"],["12/23","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"],["12/24","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"]],"s3":[["12/25","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"],["12/26","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"],["12/27","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"],["12/28","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"],["12/29","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"],["12/30","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"],["12/31","<b>做题</b> 真题 + 错题巩固","—","—","8:00","8:00"]]}; /* 网页默认排期，供「恢复默认排期」使用 */
 function renderTimeline(){
-  var head='<tr><th>日期</th><th>看课（从 → 到）</th><th>视频</th><th>实际</th><th>练习</th><th>复习</th><th>全天</th></tr>';
+  var head='<tr><th>日期</th><th>看课（从 → 到）</th><th>视频</th><th>实际</th><th>练习</th><th>全天</th></tr>';
   var d=new Date(), todayIso=d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
   document.querySelectorAll('table.tl-day[data-tl]').forEach(function(tb){
     /* 年份取所在阶段的 data-from，跨年也不会错；今天之前的日期不渲染 */
@@ -749,7 +745,7 @@ function renderTimeline(){
       return (yy+'-'+pad2(+p[0])+'-'+pad2(+p[1]))>=todayIso;
     });
     tb.innerHTML=head+rows.map(function(r){
-      return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td class="tl-total">'+r[6]+'</td></tr>';
+      return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td class="tl-total">'+r[5]+'</td></tr>';
     }).join('');
   });
 }
@@ -997,18 +993,24 @@ function rpCompact(nums){
   return out.join('、');
 }
 function rpBuildView(items){
-  var g={};items.forEach(function(u){(g[u.course]=g[u.course]||[]).push(u.num);});
-  return RP_ORDER.filter(function(c){return g[c]&&g[c].length;}).map(function(c){return '<b>'+c+'</b> P'+rpCompact(g[c]);}).join(' · ');
+  var g={};items.forEach(function(u){(g[u.course]=g[u.course]||[]).push(u);});
+  return RP_ORDER.filter(function(c){return g[c]&&g[c].length;}).map(function(c){
+    var byp={};g[c].forEach(function(u){(byp[u.prefix]=byp[u.prefix]||[]).push(u.num);});
+    return '<b>'+c+'</b> '+Object.keys(byp).map(function(pf){return pf+rpCompact(byp[pf]);}).join('、');
+  }).join(' · ');
 }
 function rpExpand(cell){
   var MAP={'概统':['gaishu','P'],'光学':['optics',''],'模电':['modian',''],'速成':['llsc','m'],'精讲':['lilun','']},out=[];
   String(cell||'').split('·').forEach(function(blk){
     var m=/<b>([^<]+)<\/b>\s*([^<]+)/.exec(blk);if(!m)return;
     var name=m[1].trim(),mp=MAP[name];if(!mp)return;
-    m[2].replace(/[Pp]/g,'').split(/[、,，]/).forEach(function(part){
-      part=part.trim();var r=/^(\d+)\s*[–—\-~]\s*(\d+)$/.exec(part),list=[];
-      if(r){for(var i=+r[1];i<=+r[2];i++)list.push(i);}else if(/^\d+$/.test(part))list.push(+part);
-      list.forEach(function(n){out.push({vid:mp[0]+':'+mp[1]+n,course:name,num:n});});
+    m[2].split(/[、,，]/).forEach(function(part){
+      part=part.trim();var q=/^([A-Za-z])/.exec(part);
+      var pf=q?(q[1].toLowerCase()==='p'?mp[1]:q[1].toLowerCase()):mp[1];
+      var raw=part.replace(/[A-Za-z]/g,'').trim();
+      var r=/^(\d+)\s*[–—\-~]\s*(\d+)$/.exec(raw),list=[];
+      if(r){for(var i=+r[1];i<=+r[2];i++)list.push(i);}else if(/^\d+$/.test(raw))list.push(+raw);
+      list.forEach(function(n){out.push({vid:mp[0]+':'+pf+n,course:name,num:n,prefix:pf});});
     });
   });
   return out;
@@ -1020,12 +1022,12 @@ function rpPlan(tl,mode,todayIso,state,year,level){
     var p=row[0].split('/'),mn=+p[0],dd=+p[1];
     var iso=year+'-'+String(mn).padStart(2,'0')+'-'+String(dd).padStart(2,'0');
     var wd=new Date(year,mn-1,dd).getDay();
-    var rv=rpParseHM((String(row[5]).match(/\d+:\d\d/)||['0:00'])[0]);
+    var rv=0;
     var s={date:row[0],idx:si,iso:iso,weekend:(wd===0||wd===6),review:rv,keep:[],items:[],old:row,cap:0};
     rpExpand(row[1]).forEach(function(it){
       var d=META[it.vid];if(d==null)return;
-      var a=d/1.5;
-      var u={vid:it.vid,course:it.course,num:it.num,v:d,a:a,e:a*(it.course==='模电'?0.4:1),dayIdx:si};
+      var a=d/2;
+      var u={vid:it.vid,course:it.course,num:it.num,v:d,a:a,e:a*(it.course==='模电'?0.4:(it.course==='速成'?0.75:1)),dayIdx:si};
       units.push(u);if(state[it.vid]===true)s.keep.push(u);
     });
     slots.push(s);
@@ -1043,9 +1045,9 @@ function rpPlan(tl,mode,todayIso,state,year,level){
   var future=slots.filter(function(s){return s.iso>=todayIso;});
   var wdHard=level>=1?RP_WD_EMERG:RP_WD_HARD,weHard=level>=1?RP_WE_EMERG:RP_WE_HARD;
   if(mode==='ahead'){
-    future.forEach(function(s){s.cap=Math.max(0,rpParseHM(s.old[6])-s.review);});
+    future.forEach(function(s){s.cap=Math.max(0,rpParseHM(s.old[5]));});
   }else{
-    future.forEach(function(s){s.cap=Math.max(0,(s.weekend?RP_WE_TARGET:RP_WD_TARGET)-s.review);});
+    future.forEach(function(s){s.cap=Math.max(0,(s.weekend?RP_WE_TARGET:RP_WD_TARGET));});
     function room(){var t=0;future.forEach(function(s){t+=s.cap;});return t;}
     var order=future.filter(function(s){return !s.weekend;}).concat(future.filter(function(s){return s.weekend;}));
     for(var i=0;i<order.length&&room()<need-1;i++){
@@ -1060,7 +1062,7 @@ function rpPlan(tl,mode,todayIso,state,year,level){
   };
   future.forEach(function(s){
     var keepUsed=0;s.keep.forEach(function(u){keepUsed+=u.a+u.e;});
-    var room2=s.cap-keepUsed,maxRoom=hardOf(s)-s.review;
+    var room2=s.cap-keepUsed,maxRoom=hardOf(s);
     while(qi<queue.length){
       var u=queue[qi],cost=u.a+u.e;
       /* 摊平只允许往后挪：这节课的原日期还没到，就不能提前到今天 */
@@ -1079,12 +1081,12 @@ function rpPlan(tl,mode,todayIso,state,year,level){
     var v=0,a=0,e=0;s.items.forEach(function(u){v+=u.v;a+=u.a;e+=u.e;});
     return [s.date,s.items.length?rpBuildView(s.items):'—',
       s.items.length?rpFmtHM(v):'—',s.items.length?rpFmtHM(a):'—',s.items.length?rpFmtHM(e):'—',
-      s.old[5],rpFmtHM(a+e+s.review)];
+      rpFmtHM(a+e)];
   });
   var changes=[];
   slots.forEach(function(s,i){
     if(s.iso<todayIso)return; /* 预览只列今天及以后，不显示过去的日期 */
-    var durDiff=Math.abs(rpParseHM(newS1[i][6])-rpParseHM(s.old[6]));
+    var durDiff=Math.abs(rpParseHM(newS1[i][5])-rpParseHM(s.old[5]));
     if(newS1[i][1]!==s.old[1]||durDiff>=300)changes.push({date:s.date,old:s.old,now:newS1[i],weekend:s.weekend});
   });
   return {tl:{ver:tl.ver||Date.now(),s1:newS1,s2:tl.s2,s3:tl.s3},report:{mode:mode,level:level,changes:changes,overflow:overflow,queue:queue.length,assigned:qi,slots:slots,need:need}};
@@ -1145,7 +1147,7 @@ function rpShowPreview(plan,level){
   var r=plan.report;
   var table='<table class="rp-table"><tr><th>日期</th><th>现在</th><th>重排后</th></tr>'+r.changes.map(function(c){
     return '<tr><td>'+rpEsc(c.date)+(c.weekend?'<br><small>周末</small>':'')+'</td>'
-      +'<td class="rp-old">'+rpEsc(String(c.old[1]).replace(/<[^>]+>/g,''))+'<br>'+rpEsc(c.old[6])+'</td>'
+      +'<td class="rp-old">'+rpEsc(String(c.old[1]).replace(/<[^>]+>/g,''))+'<br>'+rpEsc(c.old[5])+'</td>'
       +'<td class="rp-new">'+(c.now[1]==='—'?'（休息）':rpEsc(String(c.now[1]).replace(/<[^>]+>/g,'')))+'<br>'+rpEsc(c.now[6])+'</td></tr>';
   }).join('')+'</table>';
   var sum='<div class="rp-sum">共 <b>'+r.queue+'</b> 节待安排，已排 <b>'+r.assigned+'</b> 节。工作日目标 6h、硬顶 '
