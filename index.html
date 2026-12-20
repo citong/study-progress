@@ -293,9 +293,9 @@ table.bgt-tab{width:100%;border-collapse:collapse;font-size:13px}
 </div>
 
 <div class="card bgt">
-<h2>⏱ 时间预算<span class="dd-badge" style="color:#8b949e">已扣家教 9h/周</span></h2>
+<h2>⏱ 时间预算</h2>
 <div class="bgt-line">距元旦还有 <b id="bgt-days">–</b> 天 · 五门课程总投入 <b id="bgt-need">–</b> · 平均每周要 <b id="bgt-perw">–</b></div>
-<div class="bgt-ctrl">每周能投入 <input id="bgt-avail" type="number" min="1" max="60" step="1" value="38"> 小时（已扣上课、作业、家教；模电做题按 <b>40%</b>，其余 1∶1）</div>
+<div class="bgt-ctrl">每周能投入 <input id="bgt-avail" type="number" min="1" max="60" step="1" value="47"> 小时（已扣上课、作业；模电做题按 <b>40%</b>，其余 1∶1）</div>
 <div id="bgt-verdict" class="bgt-verdict"></div>
 <table class="bgt-tab"><thead><tr><th>课程</th><th class="n">视频</th><th class="n">投入 h/周</th><th style="width:34%">占可用时间</th></tr></thead><tbody id="bgt-tab-body"></tbody></table>
 <div class="meta" style="margin:8px 0 0">「视频」为原始时长；投入 = 1.5 倍速看课 + 对应做题。</div>
@@ -544,7 +544,7 @@ var BGT=[['modian','🔌 模电'],['optics','📖 光学'],['lilun','⚙️ 理�
 function hm(sec){ sec=Math.max(0,Math.round(sec||0)); var h=Math.floor(sec/3600), m=Math.round(sec%3600/60); if(m===60){h++;m=0;} return h+':'+String(m).padStart(2,'0'); }
 function bgtAvail(){
   var e=document.getElementById('bgt-avail'); var v=parseFloat(e&&e.value);
-  if(!v||v<1||v>60) v=38; return v;
+  if(!v||v<1||v>60) v=47; return v;
 }
 function renderBudget(){
   var tb=document.getElementById('bgt-tab-body'); if(!tb) return;
@@ -1303,7 +1303,7 @@ function rpAutoCheck(){
   injectToolbar();
   var bga=document.getElementById('bgt-avail');
   if(bga){
-    try{ if(localStorage.getItem('bgt_avail_v4')!=='1'){ localStorage.setItem('bgt_avail','38'); localStorage.setItem('bgt_avail_v4','1'); } var v0=localStorage.getItem('bgt_avail'); if(v0) bga.value=v0; }catch(e){}
+    try{ if(localStorage.getItem('bgt_avail_v5')!=='1'){ localStorage.setItem('bgt_avail','47'); localStorage.setItem('bgt_avail_v5','1'); } var v0=localStorage.getItem('bgt_avail'); if(v0) bga.value=v0; }catch(e){}
     bga.addEventListener('input',function(){ try{localStorage.setItem('bgt_avail',bga.value);}catch(e){} renderBudget(); });
   }
   setStatus('local');
