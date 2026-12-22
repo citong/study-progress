@@ -39,7 +39,7 @@ body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;margin:0;padding:20p
 @media(prefers-reduced-motion:reduce){.aurora i,.bg-scan,.bg-grid,.top-beam{animation:none}.bg i.gl{display:none}.scroll-progress{display:none}*{transition-duration:0s!important;animation-duration:0s!important;scroll-behavior:auto!important}}
 h1{font-size:26px;font-weight:800;margin:0 0 4px;letter-spacing:-.5px;line-height:1.25}
 h1::after{content:"";display:block;width:54px;height:4px;border-radius:2px;background:linear-gradient(90deg,#2ea44f,#8fd6a6);margin-top:9px}
-.sub{color:var(--muted);font-size:13.5px;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.sub{color:var(--muted);font-size:13.5px;margin-bottom:12px;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .nav{position:sticky;top:0;background:rgba(248,250,249,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px 0;z-index:10;display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .nav::-webkit-scrollbar{display:none}
 .tab-btn{border:1px solid #d0d3d8;background:#fff;color:#1f2329;padding:7px 16px;border-radius:var(--r-pill);font-size:14px;cursor:pointer;font-family:inherit;white-space:nowrap;flex:none;-webkit-tap-highlight-color:transparent}
@@ -92,6 +92,23 @@ a{color:#0969da;text-decoration:none}
 .ov-card.complete .ov-pct{color:#b8860b}
 .ov-card.complete .ov-pct::before{content:'🏅 '}
 .ov-card.complete .bar>div[data-bar]{background:linear-gradient(90deg,#f6c445,#d99a12)}
+/* 课程显示控制：已学完默认隐藏，可一键展开 / 单课隐藏 */
+.ov-head-r{display:flex;align-items:center;gap:8px}
+.ov-hide{border:0;background:transparent;color:#a8b0ba;font-size:11.5px;cursor:pointer;font-family:inherit;padding:0;line-height:1;-webkit-tap-highlight-color:transparent}
+.ov-hide:hover{color:#cf222e}
+.course-ctl{border:1px solid #d0d3d8;background:#fff;color:#57606a;border-radius:var(--r-pill);padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.course-ctl:hover{border-color:#2ea44f;color:#1a7f37}
+.course-ctl b{color:#cf222e;font-weight:700}
+.course-panel{margin:8px 0 0;background:#fff;border:1px solid #e5e6eb;border-radius:var(--r-card);padding:11px 14px;box-shadow:0 2px 10px rgba(16,24,40,.05)}
+.course-panel-t{font-size:12.5px;color:#57606a;margin-bottom:8px}
+.course-pills{display:flex;flex-wrap:wrap;gap:6px}
+.course-pill{border:1px solid #d7dce1;background:#f6fbf8;color:#1a7f37;border-radius:var(--r-pill);padding:5px 11px;font-size:12px;cursor:pointer;font-family:inherit;min-height:28px;-webkit-tap-highlight-color:transparent}
+.course-pill:hover{border-color:#2ea44f}
+.course-pill.off{background:#fff;color:#8b949e;border-style:dashed}
+.course-pill.off:hover{color:#57606a;border-color:#8b949e}
+.course-panel-foot{margin-top:8px;font-size:11.5px;color:#8b949e}
+.course-link{border:0;background:none;color:#0969da;cursor:pointer;font-family:inherit;font-size:11.5px;padding:0 3px}
+.course-link:hover{text-decoration:underline}
 .ov-dl.doneall{color:#8a6100;border-top-color:#f3e2b6}
 /* 时间安排 */
 .tl-keys{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
@@ -255,40 +272,45 @@ table.bgt-tab{width:100%;border-collapse:collapse;font-size:13px}
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <div class="wrap">
 <h1>📚 B站课程学习进度表</h1>
-<div class="sub"><span id="dd-sum-b">🗓 元旦前（1/1）还剩 61 天 · 待学 153:43:48</span></div>
+<div class="sub"><span id="dd-sum-b">🗓 元旦前（1/1）还剩 61 天 · 待学 153:43:48</span><button class="course-ctl" id="courseCtlBtn" onclick="toggleCoursePanel()">👁 课程显示 <b id="courseCtlNum"></b></button></div>
 <div class="nav">
 <button class="tab-btn active" data-tab="tab-overview" onclick="showTab('tab-overview')">📊 总览</button>
 <button class="tab-btn" data-tab="tab-lilun" onclick="showTab('tab-lilun')">⚙️ 理论力学</button><button class="tab-btn" data-tab="tab-modian" onclick="showTab('tab-modian')">🔌 模电</button><button class="tab-btn" data-tab="tab-gaoshu" onclick="showTab('tab-gaoshu')">📐 高数·李天意</button><button class="tab-btn" data-tab="tab-gaishu" onclick="showTab('tab-gaishu')">🎲 概统·李天意</button><button class="tab-btn" data-tab="tab-cmc" onclick="showTab('tab-cmc')">🏆 数竞速成</button><button class="tab-btn" data-tab="tab-optics" onclick="showTab('tab-optics')">📖 光学·乐享+习题</button><button class="tab-btn" data-tab="tab-python" onclick="showTab('tab-python')">🐍 蓝桥杯Python</button>
+</div>
+<div class="course-panel" id="coursePanel" style="display:none">
+<div class="course-panel-t">课程显示 · 点课程切换显示 / 隐藏（已学完默认隐藏）</div>
+<div class="course-pills"></div>
+<div class="course-panel-foot"><button class="course-link" onclick="allCoursesVisible(true)">全部显示</button> · <button class="course-link" onclick="resetCoursePrefs()">恢复默认</button></div>
 </div>
 <section class="tab-page" id="tab-overview">
 <div class="legend"><span class="sw"></span>已看 · <span class="sw" style="background:#fff8e1;border-color:#e0c060"></span>暂不学 · 无色未看 · <b>点行切换，⏸ 标暂不学</b></div>
 <div class="ov-grid">
 <div class="ov-card" data-key="lilun" data-dl="2027-01-01" data-mode="dur" onclick="showTab('tab-lilun')">
-<div class="ov-head"><b>⚙️ 理论力学</b><span class="ov-pct">—</span></div>
+<div class="ov-head"><b>⚙️ 理论力学</b><span class="ov-head-r"><span class="ov-pct">—</span><button class="ov-hide" title="隐藏该课程" onclick="hideCourse(event,this)">隐藏</button></span></div>
 <div class="bar"><div data-bar style="width:21.9%"></div><div class="bar-skip" data-barskip style="width:0%"></div></div>
 <div class="ov-dl" data-ovdl="lilun">⏳ 01/01 前 · 还剩 61 天 · 待学 16:47:39 · 每天 16:32</div>
 </div><div class="ov-card" data-key="modian" data-dl="2027-01-01" data-mode="dur" onclick="showTab('tab-modian')">
-<div class="ov-head"><b>🔌 模电</b><span class="ov-pct">—</span></div>
+<div class="ov-head"><b>🔌 模电</b><span class="ov-head-r"><span class="ov-pct">—</span><button class="ov-hide" title="隐藏该课程" onclick="hideCourse(event,this)">隐藏</button></span></div>
 <div class="bar"><div data-bar style="width:3.4%"></div><div class="bar-skip" data-barskip style="width:0%"></div></div>
 <div class="ov-dl" data-ovdl="modian">⏳ 01/01 前 · 还剩 61 天 · 待学 89:23:39 · 每天 1:27:56</div>
 </div><div class="ov-card" data-key="gaoshu" data-dl="" data-mode="dur" onclick="showTab('tab-gaoshu')">
-<div class="ov-head"><b>📐 高数·李天意</b><span class="ov-pct">—</span></div>
+<div class="ov-head"><b>📐 高数·李天意</b><span class="ov-head-r"><span class="ov-pct">—</span><button class="ov-hide" title="隐藏该课程" onclick="hideCourse(event,this)">隐藏</button></span></div>
 <div class="bar"><div data-bar style="width:26.7%"></div><div class="bar-skip" data-barskip style="width:0%"></div></div>
 <div class="ov-dl" data-ovdl="gaoshu">⏳ 11/14 前 · 还剩 13 天 · 待学 29:43:59 · 每天 2:17:14</div>
 </div><div class="ov-card" data-key="gaishu" data-dl="2027-01-01" data-mode="dur" onclick="showTab('tab-gaishu')">
-<div class="ov-head"><b>🎲 概统·李天意</b><span class="ov-pct">—</span></div>
+<div class="ov-head"><b>🎲 概统·李天意</b><span class="ov-head-r"><span class="ov-pct">—</span><button class="ov-hide" title="隐藏该课程" onclick="hideCourse(event,this)">隐藏</button></span></div>
 <div class="bar"><div data-bar style="width:0.0%"></div><div class="bar-skip" data-barskip style="width:0%"></div></div>
 <div class="ov-dl" data-ovdl="gaishu">⏳ 11/14 前 · 还剩 13 天 · 待学 12:37:33 · 每天 58:17</div>
 </div><div class="ov-card" data-key="cmc" data-dl="2026-11-14" data-mode="dur" onclick="showTab('tab-cmc')">
-<div class="ov-head"><b>🏆 数竞速成</b><span class="ov-pct">—</span></div>
+<div class="ov-head"><b>🏆 数竞速成</b><span class="ov-head-r"><span class="ov-pct">—</span><button class="ov-hide" title="隐藏该课程" onclick="hideCourse(event,this)">隐藏</button></span></div>
 <div class="bar"><div data-bar style="width:0.0%"></div><div class="bar-skip" data-barskip style="width:0%"></div></div>
 <div class="ov-dl" data-ovdl="cmc">⏳ 11/14 前 · 还剩 13 天 · 待学 7:30:07 · 每天 34:38</div>
 </div><div class="ov-card" data-key="optics" data-dl="2027-01-01" data-mode="dur" onclick="showTab('tab-optics')">
-<div class="ov-head"><b>📖 光学·乐享+习题</b><span class="ov-pct">—</span></div>
+<div class="ov-head"><b>📖 光学·乐享+习题</b><span class="ov-head-r"><span class="ov-pct">—</span><button class="ov-hide" title="隐藏该课程" onclick="hideCourse(event,this)">隐藏</button></span></div>
 <div class="bar"><div data-bar style="width:0.0%"></div><div class="bar-skip" data-barskip style="width:0%"></div></div>
 <div class="ov-dl" data-ovdl="optics">⏳ 01/01 前 · 还剩 31 天 · 待学 35:22:20 · 每天 1:08</div>
 </div><div class="ov-card" data-key="python" data-dl="" data-mode="dur" onclick="showTab('tab-python')">
-<div class="ov-head"><b>🐍 蓝桥杯Python</b><span class="ov-pct">—</span></div>
+<div class="ov-head"><b>🐍 蓝桥杯Python</b><span class="ov-head-r"><span class="ov-pct">—</span><button class="ov-hide" title="隐藏该课程" onclick="hideCourse(event,this)">隐藏</button></span></div>
 <div class="bar"><div data-bar style="width:7.3%"></div><div class="bar-skip" data-barskip style="width:0%"></div></div>
 <div class="ov-dl free" data-ovdl="python">⏳ 不限时 · 待学 5:06:33</div>
 </div>
@@ -448,6 +470,31 @@ function showTab(id){
   document.querySelectorAll('.tab-page').forEach(function(p){p.style.display=p.id===id?'':'none';});
   window.scrollTo(0,0);
 }
+/* 课程显示偏好：已学完默认隐藏，用户可显式显示或隐藏任意课程 */
+var CPK='study_prog_course_prefs_v1';
+function getCoursePrefs(){try{return JSON.parse(localStorage.getItem(CPK)||'{}')||{};}catch(e){return {};}}
+function saveCoursePrefs(p){try{localStorage.setItem(CPK,JSON.stringify(p));}catch(e){}}
+function courseVisible(cp,k,isDone){var v=cp[k];return v==='hide'?false:(v==='show'?true:!isDone);}
+function setCourseVisibility(k,vis){var p=getCoursePrefs();p[k]=vis?'show':'hide';saveCoursePrefs(p);recompute();}
+function hideCourse(e,el){if(e){e.stopPropagation();e.preventDefault();}var card=el&&el.closest?el.closest('.ov-card'):null;if(card)setCourseVisibility(card.dataset.key,false);}
+function allCoursesVisible(vis){var p=getCoursePrefs();document.querySelectorAll('.tab-btn[data-tab]').forEach(function(b){var t=b.dataset.tab;if(t==='tab-overview')return;p[t.slice(4)]=vis?'show':'hide';});saveCoursePrefs(p);recompute();}
+function resetCoursePrefs(){try{localStorage.removeItem(CPK);}catch(e){}recompute();}
+function toggleCoursePanel(){var el=document.getElementById('coursePanel');if(!el)return;var open=el.style.display!=='none';el.style.display=open?'none':'';if(!open)renderCoursePanel();}
+function renderCoursePanel(){
+  var box=document.getElementById('coursePanel');if(!box)return;
+  var cp=getCoursePrefs(),html=[],hidden=0;
+  document.querySelectorAll('.tab-btn[data-tab]').forEach(function(b){
+    var t=b.dataset.tab;if(t==='tab-overview')return;
+    var k=t.slice(4),ov=document.querySelector('.ov-card[data-key="'+k+'"]');
+    var done=ov?ov.classList.contains('complete'):false;
+    var vis=courseVisible(cp,k,done);
+    if(!vis)hidden++;
+    var nm=(b.textContent||'').trim();
+    html.push('<button class="course-pill'+(vis?'':' off')+'" title="点击切换显示 / 隐藏" onclick="setCourseVisibility(\''+k+'\','+(!vis)+')">'+nm+(vis?'':' · 隐藏')+'</button>');
+  });
+  var list=box.querySelector('.course-pills');if(list)list.innerHTML=html.join('');
+  var n=document.getElementById('courseCtlNum');if(n)n.textContent=hidden?'('+hidden+')':'';
+}
 var LS='study_prog_v1', TK='study_prog_gh_token', LT='study_prog_local_ts';
 var dirty=false; /* 本地是否有还没推到云端的改动 */
 function ls(){try{return JSON.parse(localStorage.getItem(LS));}catch(e){return null;}}
@@ -586,6 +633,7 @@ function renderBudget(){
   }
 }
 function recompute(){
+  var cp=getCoursePrefs();
   document.querySelectorAll('section[data-key]').forEach(function(sec){
     var mode=sec.dataset.mode||'dur';
     var k=sec.dataset.key;
@@ -610,18 +658,20 @@ function recompute(){
     sec.querySelectorAll('[data-bar]').forEach(function(b){b.style.width=dPct.toFixed(1)+'%';});
     sec.querySelectorAll('[data-barskip]').forEach(function(b){b.style.width=sPct.toFixed(1)+'%';});
     var ov=document.querySelector('.ov-card[data-key="'+k+'"]');
+    var isDone = (valid>0 && pct>=99.95);
     if(ov){
-      var isDone = (valid>0 && pct>=99.95);
       ov.classList.toggle('complete', isDone);
       var op=ov.querySelector('.ov-pct'); if(op) op.textContent=pct.toFixed(1)+'%';
       var ob=ov.querySelector('[data-bar]'); if(ob) ob.style.width=dPct.toFixed(1)+'%';
       var obs=ov.querySelector('[data-barskip]'); if(obs) obs.style.width=sPct.toFixed(1)+'%';
     }
-    /* 已学完的课：隐藏总览卡和顶部tab，数据保留；取消勾选即自动恢复 */
+    /* 已学完默认隐藏；手动隐藏任意课程同理。数据保留，可随时恢复 */
+    var vis=courseVisible(cp,k,isDone);
     var btn=document.querySelector('.tab-btn[data-tab="tab-'+k+'"]');
-    if(isDone){ if(ov) ov.style.display='none'; if(btn) btn.style.display='none'; }
-    else { if(ov) ov.style.display=''; if(btn) btn.style.display=''; }
+    if(ov) ov.style.display=vis?'':'none';
+    if(btn) btn.style.display=vis?'':'none';
   });
+  renderCoursePanel();
   renderDeadlines();
   sortOverview();
   renderBudget();
