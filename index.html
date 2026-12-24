@@ -40,6 +40,8 @@ body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;margin:0;padding:20p
 h1{font-size:26px;font-weight:800;margin:0 0 4px;letter-spacing:-.5px;line-height:1.25}
 h1::after{content:"";display:block;width:54px;height:4px;border-radius:2px;background:linear-gradient(90deg,#2ea44f,#8fd6a6);margin-top:9px}
 .sub{color:var(--muted);font-size:13.5px;margin-bottom:12px;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sk-legend{font-size:12px;color:var(--muted);margin:-6px 0 12px}
+.sk-legend b{color:#24292f;font-weight:600}
 .nav{position:sticky;top:0;background:rgba(248,250,249,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px 0;z-index:10;display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .nav::-webkit-scrollbar{display:none}
 .tab-btn{border:1px solid #d0d3d8;background:#fff;color:#1f2329;padding:7px 16px;border-radius:var(--r-pill);font-size:14px;cursor:pointer;font-family:inherit;white-space:nowrap;flex:none;-webkit-tap-highlight-color:transparent}
@@ -57,6 +59,9 @@ i.sk:hover{border-color:#d4a72c;color:#a16207;background:#fffbe6}
 tr.skip td{background:#fff8e1}
 tr.skip td.status{color:#a16207;font-weight:bold}
 tr.skip i.sk{border-color:#d4a72c;color:#a16207;background:#fff3c4}
+i.ex{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid #d0d3d8;border-radius:9px;color:#8b949e;font-style:normal;font-size:11px;line-height:17px;cursor:pointer;user-select:none}
+i.ex:hover{border-color:#2ea44f;color:#1a7f37;background:#eaf6ee}
+tr.exempt i.ex{border-color:#86d79b;color:#1a7f37;background:#dff5e5}
 span.out{display:inline-block;margin-left:8px;padding:0 6px;border-radius:3px;background:#f0f1f3;color:#8b949e;font-size:11px;line-height:16px;letter-spacing:.02em}
 tr.done span.out{background:#e8efe9;color:#7d8a7f}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -273,6 +278,7 @@ table.bgt-tab{width:100%;border-collapse:collapse;font-size:13px}
 <div class="wrap">
 <h1>📚 B站课程学习进度表</h1>
 <div class="sub"><span id="dd-sum-b">🗓 元旦前（1/1）还剩 61 天 · 待学 153:43:48</span><button class="course-ctl" id="courseCtlBtn" onclick="toggleCoursePanel()">👁 课程显示 <b id="courseCtlNum"></b></button></div>
+<div class="sk-legend">状态说明：<b>⏸ 暂不学</b> = 后面还学，算未学 · <b>⊘ 不考免学</b> = 考试不考，直接计入已学完</div>
 <div class="nav">
 <button class="tab-btn active" data-tab="tab-overview" onclick="showTab('tab-overview')">📊 总览</button>
 <button class="tab-btn" data-tab="tab-lilun" onclick="showTab('tab-lilun')">⚙️ 理论力学</button><button class="tab-btn" data-tab="tab-modian" onclick="showTab('tab-modian')">🔌 模电</button><button class="tab-btn" data-tab="tab-gaoshu" onclick="showTab('tab-gaoshu')">📐 高数·李天意</button><button class="tab-btn" data-tab="tab-gaishu" onclick="showTab('tab-gaishu')">🎲 概统·李天意</button><button class="tab-btn" data-tab="tab-cmc" onclick="showTab('tab-cmc')">🏆 数竞速成</button><button class="tab-btn" data-tab="tab-optics" onclick="showTab('tab-optics')">📖 光学·乐享+习题</button><button class="tab-btn" data-tab="tab-python" onclick="showTab('tab-python')">🐍 蓝桥杯Python</button>
@@ -283,7 +289,7 @@ table.bgt-tab{width:100%;border-collapse:collapse;font-size:13px}
 <div class="course-panel-foot"><button class="course-link" onclick="allCoursesVisible(true)">全部显示</button> · <button class="course-link" onclick="resetCoursePrefs()">恢复默认</button></div>
 </div>
 <section class="tab-page" id="tab-overview">
-<div class="legend"><span class="sw"></span>已看 · <span class="sw" style="background:#fff8e1;border-color:#e0c060"></span>暂不学 · 无色未看 · <b>点行切换，⏸ 标暂不学</b></div>
+<div class="legend"><span class="sw"></span>已看 · <span class="sw" style="background:#fff8e1;border-color:#e0c060"></span>暂不学 · 无色未看 · <b>点行打卡，⏸ 暂不学（算未学）· ⊘ 不考免学（计入已看）</b></div>
 <div class="ov-grid">
 <div class="ov-card" data-key="lilun" data-dl="2027-01-01" data-mode="dur" onclick="showTab('tab-lilun')">
 <div class="ov-head"><b>⚙️ 理论力学</b><span class="ov-head-r"><span class="ov-pct">—</span><button class="ov-hide" title="隐藏该课程" onclick="hideCourse(event,this)">隐藏</button></span></div>
@@ -473,12 +479,16 @@ var REPO=_seg[0]||(OWNER+'.github.io');
 var BRANCH='master';
 var PPATH='progress.json';
 var TOKEN=getToken();
+function isDoneVal(v){ return v===true || v==='exempt'; }
 function applyRow(tr,val){
-  var done = (val===true), skip = (val==='skip');
-  tr.classList.toggle('done',done);
+  var done = (val===true), exempt = (val==='exempt'), skip = (val==='skip');
+  tr.classList.toggle('done',done||exempt);
+  tr.classList.toggle('exempt',exempt);
   tr.classList.toggle('skip',skip);
   var st=tr.querySelector('.status');
-  if(st) st.innerHTML=(done?'✅ 已看完':(skip?'⏸ 暂不学':'未看'))+'<i class="sk" title="标记暂不学 / 取消">⏸</i>';
+  if(st) st.innerHTML=(done?'✅ 已看完':(exempt?'✓ 不考免学':(skip?'⏸ 暂不学':'未看')))
+    +'<i class="sk" title="暂不学（后面再学，算未学）/ 取消">⏸</i>'
+    +'<i class="ex" title="不考免学（计入已学完）/ 取消">⊘</i>';
 }
 function ddDaysLeft(dl){
   if(!dl) return null;
@@ -654,6 +664,7 @@ var rows=[], state={};
 function setStat(v,val){ if(val===false||val==null){ delete state[v]; } else { state[v]=val; } rows.forEach(function(tr){ if(tr.dataset.vid===v) applyRow(tr, state[v]); }); recompute(); renderDays(); sv(state); dirty=true; schedulePush(); }
 function toggleVid(v){ setStat(v, state[v]===true ? false : true); }
 function toggleSkip(v){ setStat(v, state[v]==='skip' ? false : 'skip'); }
+function toggleExempt(v){ setStat(v, state[v]==='exempt' ? false : 'exempt'); }
 function applyAll(){ rows.forEach(function(tr){ var v=tr.dataset.vid; applyRow(tr, Object.prototype.hasOwnProperty.call(state,v) ? state[v] : false); }); renderDays(); }
 /* ===== 每日任务 ↔ 课程进度：点一天批量勾/取消当天课时；课程页勾课反向点亮日期 ===== */
 var DAYMAP={'概统':['gaishu','P'],'光学':['optics',''],'模电':['modian',''],'精讲':['lilun',''],'理力':['lilun','']};
@@ -686,7 +697,7 @@ function parseDayItems(cells, iso){
 }
 function dayStat(items){
   var done=0;
-  items.forEach(function(x){ if(state[x.v]===true) done++; });
+  items.forEach(function(x){ if(isDoneVal(state[x.v])) done++; });
   return {done:done,total:items.length};
 }
 /* 刷新日期行状态 + 已展开面板的进度条与课时状态 */
@@ -711,7 +722,7 @@ function renderDays(){
     /* 批量按钮：同类全勾亮起，部分勾显示半选 */
     if(tr._detail) tr._detail.querySelectorAll('.tl-batch-btn').forEach(function(bb){
       var grp=tr._items.filter(function(x){return x.group===bb.dataset.grp;});
-      var gd=grp.filter(function(x){return state[x.v]===true;}).length;
+      var gd=grp.filter(function(x){return isDoneVal(state[x.v]);}).length;
       var gall=grp.length>0 && gd===grp.length;
       bb.classList.toggle('on',gall);
       bb.classList.toggle('part',!gall && gd>0);
@@ -728,7 +739,7 @@ function toggleDay(tr){
 function markAll(tr){
   var items=tr._items, st=dayStat(items), all=st.total>0&&st.done===st.total;
   items.forEach(function(x){
-    if(all){ if(state[x.v]===true) delete state[x.v]; }
+    if(all){ if(isDoneVal(state[x.v])) delete state[x.v]; }
     else { state[x.v]=true; }
   });
   items.forEach(function(x){ rows.forEach(function(r){ if(r.dataset.vid===x.v) applyRow(r,state[x.v]||false); }); });
@@ -738,9 +749,9 @@ function markAll(tr){
 function markGroup(tr,grp){
   var items=tr._items.filter(function(x){return x.group===grp;});
   if(!items.length) return;
-  var all=items.every(function(x){return state[x.v]===true;});
+  var all=items.every(function(x){return isDoneVal(state[x.v]);});
   items.forEach(function(x){
-    if(all){ if(state[x.v]===true) delete state[x.v]; }
+    if(all){ if(isDoneVal(state[x.v])) delete state[x.v]; }
     else { state[x.v]=true; }
   });
   items.forEach(function(x){ rows.forEach(function(r){ if(r.dataset.vid===x.v) applyRow(r,state[x.v]||false); }); });
@@ -1317,6 +1328,7 @@ function rpAutoCheck(){
       var t=e.target;
       if(t && t.tagName==='A') return;
       if(t && t.classList && t.classList.contains('sk')){ toggleSkip(v); return; }
+      if(t && t.classList && t.classList.contains('ex')){ toggleExempt(v); return; }
       toggleVid(v);
     });
   });
